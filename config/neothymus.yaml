@@ -1,0 +1,22 @@
+# Core engine configuration (learning rates, thresholds, etc.)
+core:
+  embedding_dim: 128
+  trust:
+    prior_alpha: 1.0
+    prior_beta: 1.0
+    decay_per_day: 0.01
+  threat:
+    threshold: 0.6
+    contrastive:
+      lr: 1e-3
+      batch_size: 64
+      epochs: 6
+  meta:
+    federated_rounds: 3
+    aggregation: fedavg
+  policy:
+    few_shot_k: 3
+    default_actions:
+      - alert
+      - increase_monitoring
+      - quarantine
